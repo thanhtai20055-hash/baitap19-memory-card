@@ -1,0 +1,315 @@
+/* Bài tập 19 - Memory Card Flip Game
+   MSSV: 231A371348
+   File CSS dùng chung cho bt_masv.html và baitap19.html
+*/
+
+:root {
+  --main: #a81655;
+  --accent: #db2f89;
+  --accent-dark: #8f1247;
+  --soft: #fff1f7;
+  --light: #ffffff;
+  --border: #ffd1e4;
+  --text: #332431;
+  --muted: #7a6574;
+  --success: #129b62;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, #ffd9e8 0, transparent 30%),
+    linear-gradient(135deg, #fff7fb, #ffe5f0);
+  padding: 24px;
+}
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.hero,
+.panel,
+.game-board,
+.message,
+.win-box {
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  box-shadow: 0 18px 48px rgba(168, 22, 85, 0.13);
+}
+
+.hero {
+  text-align: center;
+  padding: 34px 20px;
+  margin-bottom: 22px;
+}
+
+h1 {
+  margin: 0 0 12px;
+  color: var(--main);
+  font-size: clamp(2rem, 6vw, 4rem);
+  letter-spacing: 1px;
+}
+
+h2 {
+  margin: 0 0 18px;
+  color: var(--main);
+  font-size: clamp(1.4rem, 3vw, 2rem);
+}
+
+.hero p,
+.footer-note {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.6;
+  font-size: 1.05rem;
+}
+
+.home-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 22px;
+}
+
+@media (min-width: 900px) {
+  .home-grid {
+    grid-template-columns: 0.85fr 1.15fr;
+    align-items: start;
+  }
+}
+
+.panel {
+  padding: 24px;
+}
+
+.info-row {
+  padding: 14px 16px;
+  margin: 12px 0;
+  border-radius: 16px;
+  background: var(--soft);
+  border: 1px solid var(--border);
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.result-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+}
+
+.actions,
+.toolbar-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.actions {
+  margin-top: 22px;
+}
+
+.btn,
+button.btn {
+  display: inline-block;
+  appearance: none;
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  padding: 12px 20px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.btn-primary,
+button.btn-primary {
+  color: #ffffff;
+  background: var(--accent);
+  box-shadow: 0 12px 28px rgba(219, 47, 137, 0.25);
+}
+
+.btn-outline {
+  color: var(--main);
+  background: #ffffff;
+}
+
+.btn:hover,
+button.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(168, 22, 85, 0.22);
+}
+
+.toolbar {
+  padding: 18px;
+  margin-bottom: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.pill {
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--main);
+  border: 1px solid var(--border);
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.message {
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 16px;
+  margin-bottom: 22px;
+  color: var(--main);
+  font-weight: 700;
+  font-size: 1.08rem;
+}
+
+.game-board {
+  padding: 24px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(120px, 1fr));
+  gap: 18px;
+}
+
+@media (min-width: 768px) {
+  .game-board {
+    grid-template-columns: repeat(4, minmax(140px, 1fr));
+  }
+}
+
+.memory-card {
+  display: block;
+  width: 100%;
+  height: 160px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  perspective: 1000px;
+}
+
+.card-inner {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.55s ease;
+  transform-style: preserve-3d;
+}
+
+.memory-card:hover .card-inner {
+  transform: translateY(-4px);
+}
+
+.memory-card.is-flipped .card-inner,
+.memory-card.is-matched .card-inner {
+  transform: rotateY(180deg);
+}
+
+.memory-card.is-flipped:hover .card-inner,
+.memory-card.is-matched:hover .card-inner {
+  transform: rotateY(180deg) translateY(-4px);
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  border: 2px solid var(--border);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  flex-direction: column;
+  user-select: none;
+}
+
+.card-front {
+  background: linear-gradient(135deg, #ffffff, #fff1f7);
+  color: var(--main);
+  font-size: 3rem;
+  font-weight: 900;
+  box-shadow:
+    inset 0 0 0 6px rgba(255, 209, 228, 0.45),
+    0 14px 30px rgba(168, 22, 85, 0.12);
+}
+
+.card-back {
+  transform: rotateY(180deg);
+  background: linear-gradient(135deg, var(--accent), #b81f68);
+  color: #ffffff;
+  font-weight: 800;
+  padding: 14px;
+  gap: 8px;
+  box-shadow: 0 16px 34px rgba(219, 47, 137, 0.26);
+}
+
+.memory-card.is-matched .card-back {
+  background: linear-gradient(135deg, var(--success), #087a4d);
+}
+
+.emoji {
+  font-size: 2.7rem;
+  line-height: 1;
+}
+
+.card-name {
+  font-size: 1.08rem;
+}
+
+.win-box {
+  display: none;
+  margin-top: 22px;
+  padding: 22px;
+  text-align: center;
+  border-color: #bfead8;
+}
+
+.win-box.show {
+  display: block;
+}
+
+.win-box h2 {
+  color: var(--success);
+  margin-bottom: 10px;
+}
+
+.footer-note {
+  margin-top: 20px;
+  text-align: center;
+}

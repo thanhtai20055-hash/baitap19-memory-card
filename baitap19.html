@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài tập 19 - Memory Card Flip Game</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <h1>Memory Card Flip Game</h1>
+      <p>Bài tập 19 - Game ghép đôi thẻ với 8 thẻ, 4 cặp.</p>
+    </header>
+
+    <section class="panel toolbar" aria-label="Thông tin trò chơi">
+      <div class="stats">
+        <span class="pill">Lượt click: <strong id="moveCount">0</strong></span>
+        <span class="pill">Cặp đã ghép: <strong id="matchCount">0/4</strong></span>
+      </div>
+
+      <div class="toolbar-actions">
+        <a class="btn btn-outline" href="./bt_masv.html">← Về trang chủ</a>
+        <button class="btn btn-primary reset-game" type="button">Chơi lại</button>
+      </div>
+    </section>
+
+    <section class="message" id="message" aria-live="polite">
+      Hãy click vào 2 thẻ để tìm cặp giống nhau.
+    </section>
+
+    <section class="game-board" id="gameBoard" aria-label="Khu vực chơi game ghép đôi thẻ">
+      <button class="memory-card" type="button" data-card="son-moi" aria-label="Thẻ úp">
+        <div class="card-inner">
+          <div class="card-face card-front">?</div>
+          <div class="card-face card-back">
+            <span class="emoji">💄</span>
+            <span class="card-name">Son môi</span>
+          </div>
+        </div>
+      </button>
+
+      <button class="memory-card" type="button" data-card="son-moi" aria-label="Thẻ úp">
+        <div class="card-inner">
+          <div class="card-face card-front">?</div>
+          <div class="card-face card-back">
+            <span class="emoji">💄</span>
+            <span class="card-name">Son môi</span>
+          </div>
+        </div>
+      </button>
+
+      <button class="memory-card" type="button" data-card="phan-phu" aria-label="Thẻ úp">
+        <div class="card-inner">
+          <div class="card-face card-front">?</div>
+          <div class="card-face card-back">
+            <span class="emoji">🪞</span>
+            <span class="card-name">Phấn phủ</span>
+          </div>
+        </div>
+      </button>
+
+      <button class="memory-card" type="button" data-card="phan-phu" aria-label="Thẻ úp">
+        <div class="card-inner">
+          <div class="card-face card-front">?</div>
+          <div class="card-face card-back">
+            <span class="emoji">🪞</span>
+            <span class="card-name">Phấn phủ</span>
+          </div>
+        </div>
+      </button>
+
+      <button class="memory-card" type="button" data-card="kem-duong" aria-label="Thẻ úp">
+        <div class="card-inner">
+          <div class="card-face card-front">?</div>
+          <div class="card-face card-back">
+            <span class="emoji">🧴</span>
+            <span class="card-name">Kem dưỡng</span>
+          </div>
+        </div>
+      </button>
+
+      <button class="memory-card" type="button" data-card="kem-duong" aria-label="Thẻ úp">
+        <div class="card-inner">
+          <div class="card-face card-front">?</div>
+          <div class="card-face card-back">
+            <span class="emoji">🧴</span>
+            <span class="card-name">Kem dưỡng</span>
+          </div>
+        </div>
+      </button>
+
+      <button class="memory-card" type="button" data-card="nuoc-hoa" aria-label="Thẻ úp">
+        <div class="card-inner">
+          <div class="card-face card-front">?</div>
+          <div class="card-face card-back">
+            <span class="emoji">🌸</span>
+            <span class="card-name">Nước hoa</span>
+          </div>
+        </div>
+      </button>
+
+      <button class="memory-card" type="button" data-card="nuoc-hoa" aria-label="Thẻ úp">
+        <div class="card-inner">
+          <div class="card-face card-front">?</div>
+          <div class="card-face card-back">
+            <span class="emoji">🌸</span>
+            <span class="card-name">Nước hoa</span>
+          </div>
+        </div>
+      </button>
+    </section>
+
+    <section class="win-box" id="winBox" aria-live="polite">
+      <h2>🎉 Chúc mừng!</h2>
+      <p id="winText">Bạn đã hoàn thành trò chơi.</p>
+      <button class="btn btn-primary reset-game" type="button">Chơi lại từ đầu</button>
+    </section>
+
+    <p class="footer-note">Yêu cầu đã thực hiện: HTML semantic, CSS Grid, flip animation 3D, responsive mobile 2 cột, desktop 4 cột, hover effect, shuffle cards, logic ghép đôi, đếm lượt click và reset game.</p>
+  </main>
+
+  <script src="./js/game.js"></script>
+</body>
+</html>
